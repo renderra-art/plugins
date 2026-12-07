@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "renderra-subtitles": {
+      "type": "http",
+      "url": "https://subtitles.renderra.art/mcp"
+    }
+  }
+}

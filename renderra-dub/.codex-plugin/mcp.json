@@ -1,0 +1,6 @@
+{
+  "renderra-dub": {
+    "type": "http",
+    "url": "https://dub.renderra.art/mcp"
+  }
+}

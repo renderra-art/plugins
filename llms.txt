@@ -1,0 +1,26 @@
+# Renderra plugins
+
+> Two single-purpose plugins for AI assistants: Renderra Dub dubs a finished video into 20 languages with a studio voice; Renderra Subtitles adds captions or makes caption files. Pay as you go, $1 of free credit, no subscription.
+
+## Plugins
+- [Renderra Dub](https://github.com/renderra-art/plugins/tree/main/renderra-dub): MCP server https://dub.renderra.art/mcp. $0.15 per language per started minute; +$0.02 for captions on the video.
+- [Renderra Subtitles](https://github.com/renderra-art/plugins/tree/main/renderra-subtitles): MCP server https://subtitles.renderra.art/mcp. 4 cents burned in, 2 cents for caption files, per started minute.
+
+## Install
+- Claude Code: `claude plugin marketplace add renderra-art/plugins`, then `claude plugin install renderra-dub@renderra` or `renderra-subtitles@renderra`
+- Any agent with skills: `npx skills add renderra-art/plugins`
+- Any MCP client: add the server address; sign-in is OAuth with Google, started by the client
+- Cursor, VS Code, Codex, Claude and ChatGPT: see README.md
+
+## How an agent should use them
+- Read the plugin's skill first: `renderra-dub/skills/renderra-dub/SKILL.md`, `renderra-subtitles/skills/renderra-subtitles/SKILL.md`
+- Always call `estimate_cost` with the same options as the job, show the price and wait for a yes
+- Jobs run in the background: poll `check_job`
+- More: [AGENTS.md](https://github.com/renderra-art/plugins/blob/main/AGENTS.md)
+
+## Documents
+- Dub overview for assistants: https://dub.renderra.art/llms.txt
+- Subtitles overview for assistants: https://subtitles.renderra.art/llms.txt
+- REST API and OpenAPI: https://dub.renderra.art/developers.md , https://subtitles.renderra.art/developers.md
+- Prices: https://dub.renderra.art/pricing.md , https://subtitles.renderra.art/pricing.md
+- Support: support@renderra.art

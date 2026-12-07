@@ -1,0 +1,21 @@
+{
+  "name": "renderra",
+  "owner": {
+    "name": "Renderra"
+  },
+  "metadata": {
+    "description": "Renderra plugins for Cursor"
+  },
+  "plugins": [
+    {
+      "name": "renderra-dub",
+      "source": "renderra-dub",
+      "description": "Dub video ads and short videos into 20 languages: translated, voiced by a studio narrator on the original timing, with caption files. $0.15 a minute per language."
+    },
+    {
+      "name": "renderra-subtitles",
+      "source": "renderra-subtitles",
+      "description": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, translations into 20 languages. From $0.02 a minute."
+    }
+  ]
+}

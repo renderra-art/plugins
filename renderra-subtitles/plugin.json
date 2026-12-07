@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "renderra-subtitles",
+  "version": "0.1.0",
+  "description": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, translations into 20 languages. From $0.02 a minute.",
+  "author": {
+    "name": "Renderra",
+    "email": "support@renderra.art",
+    "url": "https://renderra.art/"
+  },
+  "homepage": "https://subtitles.renderra.art/",
+  "repository": "https://github.com/renderra-art/plugins",
+  "license": "MIT",
+  "keywords": [
+    "captions",
+    "subtitles",
+    "srt",
+    "vtt",
+    "burned-in-captions",
+    "caption-translation",
+    "social-video",
+    "reels",
+    "mcp"
+  ]
+}

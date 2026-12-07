@@ -1,0 +1,40 @@
+{
+  "name": "renderra-subtitles",
+  "version": "0.1.0",
+  "description": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, and caption files translated into 20 languages.",
+  "author": {
+    "name": "Renderra"
+  },
+  "homepage": "https://subtitles.renderra.art/",
+  "license": "MIT",
+  "keywords": [
+    "captions",
+    "subtitles",
+    "srt",
+    "vtt",
+    "burned-in-captions",
+    "caption-translation",
+    "social-video",
+    "reels",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Renderra Subtitles",
+    "shortDescription": "Caption short videos",
+    "longDescription": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, and caption files translated into 20 languages.",
+    "developerName": "Renderra",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://subtitles.renderra.art/",
+    "privacyPolicyURL": "https://subtitles.renderra.art/privacy/",
+    "defaultPrompt": [
+      "Caption this reel in the pop style and burn it in.",
+      "Give me an .srt for this video and translate it into Spanish."
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "renderra-dub",
+  "version": "0.1.0",
+  "description": "Dub video ads and short videos into 20 languages: translated, voiced by a studio narrator on the original timing, with caption files. $0.15 a minute per language.",
+  "author": {
+    "name": "Renderra"
+  },
+  "homepage": "https://dub.renderra.art/",
+  "license": "MIT",
+  "keywords": [
+    "dubbing",
+    "video-dubbing",
+    "video-translation",
+    "voice-over",
+    "localization",
+    "video-ads",
+    "social-video",
+    "captions",
+    "mcp"
+  ],
+  "displayName": "Renderra Dub",
+  "category": "productivity",
+  "tags": [
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}

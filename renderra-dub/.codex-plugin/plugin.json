@@ -1,0 +1,40 @@
+{
+  "name": "renderra-dub",
+  "version": "0.1.0",
+  "description": "Dub video ads and short videos into 20 languages: translated, read by a studio narrator on the original timing, with caption files.",
+  "author": {
+    "name": "Renderra"
+  },
+  "homepage": "https://dub.renderra.art/",
+  "license": "MIT",
+  "keywords": [
+    "dubbing",
+    "video-dubbing",
+    "video-translation",
+    "voice-over",
+    "localization",
+    "video-ads",
+    "social-video",
+    "captions",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Renderra Dub",
+    "shortDescription": "Dub video ads and short videos into 20 languages",
+    "longDescription": "Dub video ads and short videos into 20 languages: translated, read by a studio narrator on the original timing, with caption files.",
+    "developerName": "Renderra",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://dub.renderra.art/",
+    "privacyPolicyURL": "https://dub.renderra.art/privacy/",
+    "defaultPrompt": [
+      "Dub this ad into Spanish, and show me the estimate first.",
+      "Dub this reel into Portuguese and German with bold captions burned in."
+    ]
+  }
+}

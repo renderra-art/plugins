@@ -1,0 +1,27 @@
+{
+  "name": "renderra-subtitles",
+  "version": "0.1.0",
+  "description": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, translations into 20 languages. From $0.02 a minute.",
+  "author": {
+    "name": "Renderra"
+  },
+  "homepage": "https://subtitles.renderra.art/",
+  "license": "MIT",
+  "keywords": [
+    "captions",
+    "subtitles",
+    "srt",
+    "vtt",
+    "burned-in-captions",
+    "caption-translation",
+    "social-video",
+    "reels",
+    "mcp"
+  ],
+  "displayName": "Renderra Subtitles",
+  "category": "productivity",
+  "tags": [
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}

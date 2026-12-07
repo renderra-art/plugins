@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "renderra-dub",
+  "version": "0.1.0",
+  "description": "Dub video ads and short videos into 20 languages: translated, voiced by a studio narrator on the original timing, with caption files. $0.15 a minute per language.",
+  "author": {
+    "name": "Renderra",
+    "email": "support@renderra.art",
+    "url": "https://renderra.art/"
+  },
+  "homepage": "https://dub.renderra.art/",
+  "repository": "https://github.com/renderra-art/plugins",
+  "license": "MIT",
+  "keywords": [
+    "dubbing",
+    "video-dubbing",
+    "video-translation",
+    "voice-over",
+    "localization",
+    "video-ads",
+    "social-video",
+    "captions",
+    "mcp"
+  ]
+}

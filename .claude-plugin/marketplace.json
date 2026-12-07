@@ -1,0 +1,56 @@
+{
+  "name": "renderra",
+  "description": "Single-purpose video tools for short ads and social video: dubbing and captions.",
+  "version": "0.1.0",
+  "owner": {
+    "name": "Renderra"
+  },
+  "plugins": [
+    {
+      "name": "renderra-dub",
+      "source": "./renderra-dub",
+      "description": "Dub video ads and short videos into 20 languages: translated, voiced by a studio narrator on the original timing, with caption files. $0.15 a minute per language.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Renderra"
+      },
+      "homepage": "https://dub.renderra.art/",
+      "license": "MIT",
+      "keywords": [
+        "dubbing",
+        "video-dubbing",
+        "video-translation",
+        "voice-over",
+        "localization",
+        "video-ads",
+        "social-video",
+        "captions",
+        "mcp"
+      ],
+      "category": "creative"
+    },
+    {
+      "name": "renderra-subtitles",
+      "source": "./renderra-subtitles",
+      "description": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, translations into 20 languages. From $0.02 a minute.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Renderra"
+      },
+      "homepage": "https://subtitles.renderra.art/",
+      "license": "MIT",
+      "keywords": [
+        "captions",
+        "subtitles",
+        "srt",
+        "vtt",
+        "burned-in-captions",
+        "caption-translation",
+        "social-video",
+        "reels",
+        "mcp"
+      ],
+      "category": "creative"
+    }
+  ]
+}
