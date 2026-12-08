@@ -21,5 +21,7 @@
   "displayName": "Renderra Dub",
   "documentationUrl": "https://dub.renderra.art/start/",
   "privacyPolicyUrl": "https://dub.renderra.art/privacy/",
+  "termsOfServiceUrl": "https://dub.renderra.art/terms/",
+  "supportUrl": "https://dub.renderra.art/contact/",
   "repository": "https://github.com/renderra-art/plugins"
 }
