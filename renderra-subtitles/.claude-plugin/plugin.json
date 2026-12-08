@@ -21,5 +21,7 @@
   "displayName": "Renderra Subtitles",
   "documentationUrl": "https://subtitles.renderra.art/start/",
   "privacyPolicyUrl": "https://subtitles.renderra.art/privacy/",
+  "termsOfServiceUrl": "https://subtitles.renderra.art/terms/",
+  "supportUrl": "https://subtitles.renderra.art/contact/",
   "repository": "https://github.com/renderra-art/plugins"
 }
