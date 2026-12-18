@@ -156,13 +156,12 @@ def main() -> int:
         if len(versions - {None}) != 1 or any(not (m or {}).get("version") for m in manifests.values()):
             bad(name, "missing or inconsistent release version")
         releases[name] = codex.get("version")
-        if name == "renderra-subtitles":
-            config = codex.get("mcpServers")
-            if config != "./.codex-plugin/mcp.json" or load(plugin / config) != load(plugin / ".mcp.json"):
-                bad(name, "Codex and Claude server configurations must match")
-            for path in plugin.rglob("*.md"):
-                if re.search(r"\binstall(?:ation)?\b|codex mcp login|\.mcp\.json|^```(?:sh|bash)", path.read_text(), re.I | re.M):
-                    bad(rel(path), "keep client setup commands in the repository README")
+        config = codex.get("mcpServers")
+        if config != "./.codex-plugin/mcp.json" or load(plugin / config) != load(plugin / ".mcp.json"):
+            bad(name, "Codex and Claude server configurations must match")
+        for path in plugin.rglob("*.md"):
+            if re.search(r"\binstall(?:ation)?\b|codex mcp login|\.mcp\.json|^```(?:sh|bash)", path.read_text(), re.I | re.M):
+                bad(rel(path), "keep client setup commands in the repository README")
     catalog_versions = set()
     for p, market in markets.items():
         if market:

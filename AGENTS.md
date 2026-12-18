@@ -5,7 +5,7 @@ carry one skill that tells the agent how to do the job.
 
 | Plugin | What it does | MCP server |
 |---|---|---|
-| `renderra-dub/` | Dubs a finished video into another language with a studio voice or authorized speaker cloning | `https://dub.renderra.art/mcp` |
+| `renderra-dub/` | Dubs a finished video into another language with a premade narrator | `https://dub.renderra.art/mcp` |
 | `renderra-subtitles/` | Adds captions to a video, burned in or as caption files | `https://subtitles.renderra.art/mcp` |
 
 ## Using a plugin
@@ -13,7 +13,7 @@ carry one skill that tells the agent how to do the job.
 - Sign-in is OAuth with Google, started by the client the first time a tool is called. No key goes in any file here.
 - Read the plugin's `skills/<name>/SKILL.md` before the first job. The short version: upload or import the video, call
   `estimate_cost` with the same options as the job, show the price and wait for a yes, start the job, poll `check_job`.
-- Obtain consent before transfer and explicit approval after quoting each job or custom preview. Never clone without permission from every speaker.
+- Obtain consent before transfer and explicit approval after quoting each job. Use only a selected catalog narrator for existing video. Never clone or generate standalone speech.
 - Prices, limits and the REST API: https://dub.renderra.art/developers.md and https://subtitles.renderra.art/developers.md
 
 ## Layout

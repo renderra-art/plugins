@@ -17,8 +17,13 @@ def workflow_errors(name, text):
                 "get_file", "estimate_cost", "get_balance", "1 credit = $0.01",
                 "Wait for explicit approval", "check_job", "credits_refunded"]
     if name == "renderra-dub":
-        required += ["permission from every affected speaker", "separate explicit approval",
-                     "1 credit ($0.01)", "preview_voice(", "voice=chosen", "Never fall back to cloning"]
+        required += ["existing video with speech before transfer", "premade voice ID",
+                     "Never clone", "Never omit voice", "voice=chosen", "existing sample_url",
+                     "voice=\"studio\"", "Decline audio-only inputs"]
+        if re.search(r"""preview_voice|voice\s*=\s*['"]?original""", flat, re.I):
+            yield "unsupported voice operation"
+        if re.findall(r"dub_video\(([^)]*)\)", flat) != ["asset_id, target_language, voice=chosen"]:
+            yield "require explicit catalog voice"
         actions = ["dub_video("]
     else:
         required += ["Translations are downloadable files only", "cover_existing_captions"]
@@ -31,5 +36,3 @@ def workflow_errors(name, text):
     for action in actions:
         if not 0 <= flat.find("estimate_cost(") < flat.find("Wait for explicit approval") < flat.find(action):
             yield f"quote and approval must precede {action}"
-    if name == "renderra-dub" and not 0 <= flat.find("separate explicit approval") < flat.find("preview_voice("):
-        yield "preview approval must precede preview"

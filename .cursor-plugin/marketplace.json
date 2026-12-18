@@ -10,7 +10,7 @@
     {
       "name": "renderra-dub",
       "source": "renderra-dub",
-      "description": "Dub media into 20 languages with studio text-to-speech or original speaker cloning with permission. Includes custom voice previews and optional translated captions for studio dubs."
+      "description": "Translate an existing video into another language with a premade synthetic narrator. Keep the footage and get timed translated captions as files or on the video."
     },
     {
       "name": "renderra-subtitles",
