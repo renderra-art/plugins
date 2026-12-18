@@ -1,6 +1,6 @@
 {
   "name": "renderra-subtitles",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Create timed SRT and VTT subtitles, translated caption files and word-level transcripts. Burn spoken-language captions into video in five styles.",
   "author": {
     "name": "Renderra"

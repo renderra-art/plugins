@@ -1,7 +1,7 @@
 {
   "name": "renderra",
   "description": "Single-purpose video tools for short ads and social video: dubbing and captions.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "owner": {
     "name": "Renderra"
   },
@@ -33,7 +33,7 @@
       "name": "renderra-subtitles",
       "source": "./renderra-subtitles",
       "description": "Create timed SRT and VTT subtitles, translated caption files and word-level transcripts. Burn spoken-language captions into video in five styles.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "Renderra"
       },

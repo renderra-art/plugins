@@ -67,7 +67,7 @@ def servers(obj) -> dict:
 def main() -> int:
     pinned = load(ROOT / "tools" / "pinned.json") or {}
     markets = {p: load(ROOT / p / "marketplace.json") for p in (".claude-plugin", ".agents/plugins", ".cursor-plugin")}
-    versions = set()
+    releases = {}
     plugins = sorted(p for p in ROOT.iterdir() if p.is_dir() and (p / ".claude-plugin" / "plugin.json").exists())
     for plugin in plugins:
         name = plugin.name
@@ -76,6 +76,7 @@ def main() -> int:
         for f in plugin.rglob("*"):
             if f.is_file() and f.suffix.lower() not in ALLOWED and f.name not in ("LICENSE",):
                 bad(rel(f), f"file type {f.suffix or '(none)'} is not on the Claude directory allow-list")
+        versions = set()
         # manifests: names, versions, listing length
         manifests = {d: load(plugin / d / "plugin.json") for d in (".", ".claude-plugin", ".codex-plugin", ".cursor-plugin")}
         for d, m in manifests.items():
@@ -152,15 +153,26 @@ def main() -> int:
                 bad(f"{p}/marketplace.json", f"{name}: description over {MAX_DESCRIPTION} characters")
             if Path(entry.get("source", "")).name != name:
                 bad(f"{p}/marketplace.json", f'{name}: source is "{entry.get("source")}"')
+        if len(versions - {None}) != 1 or any(not (m or {}).get("version") for m in manifests.values()):
+            bad(name, "missing or inconsistent release version")
+        releases[name] = codex.get("version")
+        if name == "renderra-subtitles":
+            config = codex.get("mcpServers")
+            if config != "./.codex-plugin/mcp.json" or load(plugin / config) != load(plugin / ".mcp.json"):
+                bad(name, "Codex and Claude server configurations must match")
+            for path in plugin.rglob("*.md"):
+                if re.search(r"\binstall(?:ation)?\b|codex mcp login|\.mcp\.json|^```(?:sh|bash)", path.read_text(), re.I | re.M):
+                    bad(rel(path), "keep client setup commands in the repository README")
+    catalog_versions = set()
     for p, market in markets.items():
         if market:
-            versions.add(market.get("version"))
+            catalog_versions.add(market.get("version"))
             extra = {e.get("name") for e in market.get("plugins", [])} - {p.name for p in plugins}
             if extra:
                 bad(f"{p}/marketplace.json", f"lists plugins with no folder: {sorted(extra)}")
-    versions.discard(None)
-    if len(versions) != 1:
-        bad("versions", f"manifests and marketplaces disagree: {sorted(versions)}")
+    catalog_versions.discard(None)
+    if len(catalog_versions) != 1:
+        bad("versions", f"marketplace versions disagree: {sorted(catalog_versions)}")
     if set(pinned) != {p.name for p in plugins}:
         bad("tools/pinned.json", f"pins {sorted(pinned)}, plugins are {sorted(p.name for p in plugins)}")
     words_file = ROOT / "tools" / "private-words.txt"
@@ -180,7 +192,7 @@ def main() -> int:
         print("note: tools/private-words.txt not found, the private-word check did not run")
     for f in findings:
         print("FAIL", f)
-    print(f"{len(findings)} finding(s) in {len(plugins)} plugins" if findings else f"ok: {len(plugins)} plugins, version {next(iter(versions))}")
+    print(f"{len(findings)} finding(s) in {len(plugins)} plugins" if findings else f"ok: {len(plugins)} plugins, {releases}")
     return 1 if findings else 0
 
 
