@@ -20,6 +20,12 @@ class WorkflowTests(unittest.TestCase):
             with self.subTest(extra=extra):
                 self.assertTrue(list(workflow_errors("renderra-dub", render("renderra-dub") + extra)))
 
+    def test_subtitles_keep_audio_unchanged(self):
+        skill = render("renderra-subtitles")
+        self.assertIn("Keep the soundtrack unchanged", skill)
+        for phrase in ("preview lines", "voice descriptions", "preview_voice", "dub_video", "translation or speech"):
+            self.assertNotIn(phrase, skill)
+
     def test_safeguards(self):
         for name in ("renderra-dub", "renderra-subtitles"):
             skill = render(name)

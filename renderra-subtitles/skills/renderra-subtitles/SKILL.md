@@ -17,10 +17,10 @@ Ask the user to sign in to Renderra in their client. Stop until connected.
 Explain that Google sign-in shares name and email. Renderra receives selected media,
 filename or import URL, job options, identifiers and any supplied text. Google Cloud hosts
 files and handles translation. ElevenLabs receives extracted audio for transcription.
-TypeSafe may screen submitted scripts and text for translation or speech. Files stay while the
+TypeSafe may screen submitted scripts and text for translation. Files stay while the
 account is open. Account and file deletion on request takes up to 30 days.
 Confirm rights and obtain explicit consent before sending media, URLs, filenames or optional
-text (including scripts, preview lines and voice descriptions). Use only approved inputs.
+text (including the exact spoken script). Use only approved inputs.
 Keep signed links private. Upload links expire after six hours and downloads after seven days.
 
 ## Prepare the source
@@ -37,6 +37,7 @@ Keep signed links private. Upload links expire after six hours and downloads aft
 
 ## Choose outputs and quote
 
+Use the source audio only for transcription and timing. Keep the soundtrack unchanged.
 Agree on source language (omit language for detection), translations (translate_to,
 up to 12 distinct supported language codes), and burn_in (video only, default false).
 Burned captions use the spoken language. Translations are downloadable files only.
