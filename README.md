@@ -20,7 +20,7 @@ Two plugins. Each does one job. You see the price before anything runs.
 
 | | Plugin | What it does | Price |
 |---|---|---|---|
-| <img src="assets/dub.png" width="28" alt=""> | [**Renderra Dub**](renderra-dub/) | Dubs a finished video into 20 languages with a studio voice, on the original timing. Caption files come with it. | **$0.15** per language, up to 1 minute |
+| <img src="assets/dub.png" width="28" alt=""> | [**Renderra Dub**](renderra-dub/) | Dubs a finished video into 20 languages with a studio voice or authorized speaker cloning, with caption files for studio dubs. | Studio **$0.15**, original **$0.90** per language for the first minute |
 | <img src="assets/subtitles.png" width="28" alt=""> | [**Renderra Subtitles**](renderra-subtitles/) | Adds captions to a video in five styles, or gives you `.srt` and `.vtt` files. | **4¢** on the video, **2¢** for files, up to 1 minute |
 
 Pay as you go. No subscription. Every account starts with **$1 of credit**, no card.
@@ -35,7 +35,7 @@ Pay as you go. No subscription. Every account starts with **$1 of credit**, no c
 
 | Job | Price |
 |---|---|
-| Dub a 30-second ad into Spanish | $0.15 |
+| Studio dub a 30-second ad into Spanish | $0.15 |
 | The same ad, with Spanish captions on the video | $0.17 |
 | One ad in five languages | $0.75 |
 | Captions burned into a 45-second reel | 4¢ |
@@ -121,12 +121,12 @@ Add pop captions to ~/Movies/reel.mp4 and give me a Spanish .srt. Show me the co
 
 ## What is inside
 
-Each plugin is one skill and one hosted MCP server. The skill is short on purpose: it tells the assistant to read the
-server's own steps, so the instructions stay current without a new release.
+Each plugin bundles its own instructions. Its hosted MCP server processes approved media.
+Original-voice dubbing clones speakers and requires explicit permission from every speaker.
+Custom studio previews require separate approval. Only studio dubs include translated caption files.
 
 | Tool | What it does | Dub | Subtitles |
 |---|---|:-:|:-:|
-| `get_workflow` | The steps for a job, in plain text | ✓ | ✓ |
 | `get_upload_url`, `import_url` | Bring in a video: upload it, or fetch it from a link | ✓ | ✓ |
 | `estimate_cost` | The exact price before anything runs | ✓ | ✓ |
 | `check_job`, `get_file` | Progress, and the download links when done | ✓ | ✓ |
@@ -167,14 +167,14 @@ You need a plan that lets you add connectors or MCP servers. Renderra's price is
 <details>
 <summary><b>What can't it do?</b></summary>
 
-- Dub: no lip sync, one narrator per video, music is not kept separately. It works best for voice-over ads and product videos.
+- Studio dub: no lip sync, one narrator per video, music is not kept separately. It works best for voice-over ads and product videos.
 - Subtitles: captions on the video are in the spoken language. Other languages come as caption files.
 </details>
 
 <details>
 <summary><b>Can I pick the voice?</b></summary>
 
-Yes. Name one, or describe it ("a calm Argentine man", "upbeat, young"). Hearing a voice first costs 1¢.
+Yes. Name one, or describe it ("a calm Argentine man", "upbeat, young"). Existing samples are free. A custom preview costs 1¢.
 </details>
 
 <details>

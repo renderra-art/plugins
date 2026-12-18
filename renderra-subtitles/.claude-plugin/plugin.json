@@ -1,7 +1,7 @@
 {
   "name": "renderra-subtitles",
-  "version": "0.1.0",
-  "description": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, translations into 20 languages. From $0.02 a minute.",
+  "version": "0.1.1",
+  "description": "Create timed SRT and VTT subtitles, translated caption files and word-level transcripts. Burn spoken-language captions into video in five styles.",
   "author": {
     "name": "Renderra"
   },
@@ -23,5 +23,6 @@
   "privacyPolicyUrl": "https://subtitles.renderra.art/privacy/",
   "termsOfServiceUrl": "https://subtitles.renderra.art/terms/",
   "supportUrl": "https://subtitles.renderra.art/contact/",
-  "repository": "https://github.com/renderra-art/plugins"
+  "repository": "https://github.com/renderra-art/plugins",
+  "icon": "./.claude-plugin/icon.png"
 }

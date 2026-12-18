@@ -9,11 +9,11 @@ Rules
   scanner    No wording the Claude policy scan reads as a credential read ("pass `x`" is read as the `pass`
              password manager), and no mention of passwords, tokens or secrets in skills.
   openai     The OpenAI package's listing has no credit, charge or price wording and names no third-party model
-             or vendor; skills carry no billing terms either.
+             or vendor. Skills must disclose pricing and processing.
   names      Folder, manifests, marketplace entries and skill all use one plugin name; versions agree everywhere.
   servers    Each plugin declares exactly its pinned MCP server (tools/pinned.json). OpenAI's portal refuses an
              update that adds, removes or replaces a server, so a change must be deliberate: edit the pin too.
-  skills     Each skill has a "Use when" description, calls get_workflow, and has the "Not connected yet?" steps.
+  skills     Each skill has a "Use when" description, bundles instructions locally, and has the "Not connected yet?" steps.
   private    No tracked file contains a word from tools/private-words.txt (one per line, never committed): the
              owner's name, usernames and personal addresses. This repository is meant to be published.
 """
@@ -21,6 +21,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from build_skills import render
+from checks import REMOTE, workflow_errors
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
@@ -74,7 +77,7 @@ def main() -> int:
             if f.is_file() and f.suffix.lower() not in ALLOWED and f.name not in ("LICENSE",):
                 bad(rel(f), f"file type {f.suffix or '(none)'} is not on the Claude directory allow-list")
         # manifests: names, versions, listing length
-        manifests = {d: load(plugin / d / "plugin.json") for d in (".claude-plugin", ".codex-plugin", ".cursor-plugin")}
+        manifests = {d: load(plugin / d / "plugin.json") for d in (".", ".claude-plugin", ".codex-plugin", ".cursor-plugin")}
         for d, m in manifests.items():
             if m is None:
                 continue
@@ -84,6 +87,9 @@ def main() -> int:
             for field in ("description",):
                 if len(m.get(field, "")) > MAX_DESCRIPTION:
                     bad(f"{name}/{d}/plugin.json", f"{field} is {len(m[field])} characters (limit {MAX_DESCRIPTION})")
+        for client, manifest in manifests.items():
+            if manifest and manifest.get("description") != (manifests[".claude-plugin"] or {}).get("description"):
+                bad(name, f"{client} description differs from Claude")
         # openai listing
         codex = manifests.get(".codex-plugin") or {}
         listing = {"description": codex.get("description", ""), **{k: v for k, v in (codex.get("interface") or {}).items()
@@ -115,19 +121,19 @@ def main() -> int:
                 bad(rel(sk), 'description must say what it does and "Use when ..."')
             if len(desc) > MAX_DESCRIPTION:
                 bad(rel(sk), f"description is {len(desc)} characters (limit {MAX_DESCRIPTION})")
-            if "get_workflow" not in text:
-                bad(rel(sk), "must open the server's instructions with get_workflow")
+            if text != render(name):
+                bad(rel(sk), "stale generated skill: run python3 tools/build_skills.py")
+            for error in workflow_errors(name, text):
+                bad(rel(sk), error)
             if "Not connected yet?" not in text:
                 bad(rel(sk), 'must have the "Not connected yet?" steps')
             for rx, label in SCANNER:
                 for m in re.finditer(rx, text, re.I):
                     bad(rel(sk), f'{label}: "{m.group(0)}"')
-            for rx, label in ((BILLING, "billing wording"), (VENDORS, "third-party model or vendor name")):
-                body = re.sub(r"`[^`]*`", "", text)                      # tool names such as `estimate_cost` are fine
-                for m in re.finditer(rx, body, re.I):
-                    bad(rel(sk), f'{label} (OpenAI review): "{m.group(0)}"')
-        for md in plugin.rglob("*.md"):
+        for md in [*plugin.rglob("*.md"), ROOT / "README.md", ROOT / "llms.txt"]:
             if md.name != "SKILL.md":
+                if REMOTE.search(" ".join(md.read_text(encoding="utf-8").split())):
+                    bad(rel(md), "remote instruction retrieval")
                 for rx, label in SCANNER[:1]:
                     for m in re.finditer(rx, md.read_text(encoding="utf-8"), re.I):
                         bad(rel(md), f'{label}: "{m.group(0)}"')
@@ -139,6 +145,8 @@ def main() -> int:
             if entry is None:
                 bad(f"{p}/marketplace.json", f'has no entry named "{name}"')
                 continue
+            if entry.get("description") != (manifests[".claude-plugin"] or {}).get("description"):
+                bad(p, f"{name} marketplace description differs")
             versions.add(entry.get("version"))
             if len(entry.get("description", "")) > MAX_DESCRIPTION:
                 bad(f"{p}/marketplace.json", f"{name}: description over {MAX_DESCRIPTION} characters")

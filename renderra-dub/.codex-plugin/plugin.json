@@ -1,7 +1,7 @@
 {
   "name": "renderra-dub",
-  "version": "0.1.0",
-  "description": "Dub video ads and short videos into 20 languages: translated, read by a studio narrator on the original timing, with caption files.",
+  "version": "0.1.1",
+  "description": "Dub media into 20 languages with studio text-to-speech or original speaker cloning with permission. Includes custom voice previews and optional translated captions for studio dubs.",
   "author": {
     "name": "Renderra"
   },
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Renderra Dub",
     "shortDescription": "Dub video ads and short videos into 20 languages",
-    "longDescription": "Dub video ads and short videos into 20 languages: translated, read by a studio narrator on the original timing, with caption files.",
+    "longDescription": "Dub media into 20 languages with studio text-to-speech or original speaker cloning with permission. Includes custom voice previews and optional translated captions for studio dubs.",
     "developerName": "Renderra",
     "category": "Creativity",
     "capabilities": [

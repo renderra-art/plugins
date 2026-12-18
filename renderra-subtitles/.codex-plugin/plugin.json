@@ -1,7 +1,7 @@
 {
   "name": "renderra-subtitles",
-  "version": "0.1.0",
-  "description": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, and caption files translated into 20 languages.",
+  "version": "0.1.1",
+  "description": "Create timed SRT and VTT subtitles, translated caption files and word-level transcripts. Burn spoken-language captions into video in five styles.",
   "author": {
     "name": "Renderra"
   },
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Renderra Subtitles",
     "shortDescription": "Caption short videos",
-    "longDescription": "Caption short videos: .srt and .vtt timed to the word, five burn-in looks, and caption files translated into 20 languages.",
+    "longDescription": "Create timed SRT and VTT subtitles, translated caption files and word-level transcripts. Burn spoken-language captions into video in five styles.",
     "developerName": "Renderra",
     "category": "Creativity",
     "capabilities": [

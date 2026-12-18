@@ -27,6 +27,12 @@ Add pop captions to ~/Movies/reel.mp4 and give me a Spanish .srt. Show me the co
 
 The assistant shows the price and waits for your yes.
 
+## Consent and processing
+
+The bundled skill asks before transferring media or optional text and waits for approval after quoting each job. Google sign-in shares your name and email. Renderra receives the selected media, filename or public URL, job options, relevant IDs and optional text. Google Cloud hosts files and provides translation. ElevenLabs receives extracted audio for transcription. TypeSafe may screen scripts and transcripts. Translated captions are files only. FFmpeg draws spoken-language captions on the video without generating speech.
+
+Keep signed links private. Upload links expire after six hours and downloads after seven days. Files stay while your account is open. On request, Renderra deletes the account and files within 30 days. [Privacy](https://subtitles.renderra.art/privacy/) · [Terms](https://subtitles.renderra.art/terms/)
+
 ## Inside
 
 - `skills/renderra-subtitles/SKILL.md`: the skill.
