@@ -10,7 +10,7 @@
     {
       "name": "renderra-dub",
       "source": "renderra-dub",
-      "description": "Translate an existing video into another language with a premade synthetic narrator. Keep the footage and get timed translated captions as files or on the video."
+      "description": "Translate an existing video into 20 languages with a premade synthetic narrator. Keep the footage and get timed translated captions as files or on the video. Supports English, Spanish, Portuguese, French, German, Italian, Hindi, Arabic, Hebrew, Japanese, Korean, Chinese, Indonesian, Turkish, Polish, Dutch, Russian, Ukrainian, Vietnamese, and Tamil."
     },
     {
       "name": "renderra-subtitles",

@@ -2,12 +2,27 @@
 
 # Renderra Dub
 
-Translate an existing video into another language with a premade synthetic narrator. Keep the footage and get timed translated captions as files or on the video.
+Translate an existing video into 20 languages with a premade synthetic narrator. Keep the footage and get timed translated captions as files or on the video.
 
 This skill accepts existing videos only. It uses catalog voices and existing samples.
 It prohibits voice cloning, custom speech previews and rewriting a speaker’s message.
 The public Dub service requires a premade voice ID. It separately supports audio inputs
 and paid custom previews outside this skill. The plugin uses neither.
+
+## Supported languages (20)
+
+| Language | Native name | Code | Language | Native name | Code |
+| --- | --- | --- | --- | --- | --- |
+| English | English | `en` | Korean | 한국어 | `ko` |
+| Spanish | Español | `es` | Chinese | 中文 | `zh` |
+| Portuguese | Português | `pt` | Indonesian | Bahasa Indonesia | `id` |
+| French | Français | `fr` | Turkish | Türkçe | `tr` |
+| German | Deutsch | `de` | Polish | Polski | `pl` |
+| Italian | Italiano | `it` | Dutch | Nederlands | `nl` |
+| Hindi | हिन्दी | `hi` | Russian | Русский | `ru` |
+| Arabic | العربية | `ar` | Ukrainian | Українська | `uk` |
+| Hebrew | עברית | `he` | Vietnamese | Tiếng Việt | `vi` |
+| Japanese | 日本語 | `ja` | Tamil | தமிழ் | `ta` |
 
 ## Use it
 
